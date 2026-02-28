@@ -5,10 +5,12 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RedirectController;
 use App\Http\Controllers\ShortUrlController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
+/*
 
 Route::post('/test', [ShortUrlController::class, 'store']);
 
-use Illuminate\Http\Request;
+
 
 Route::post('/test', function (Request $request) {
     // Alert in browser (for debugging)
@@ -21,6 +23,7 @@ Route::post('/test', function (Request $request) {
     // Pass the request to the store method
     return $controller->store($request);
 });
+*/
 
     Route::get('/', function () {
     return view('welcome');
@@ -41,9 +44,15 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/shorten', [ShortUrlController::class, 'store']);
 
-    Route::get('/{slug}', [RedirectController::class, 'handle']);
+    Route::delete('/shorten', [ShortUrlController::class, 'destroy']);
+
+    Route::get('/analytics/{slug}', [ShortUrlController::class, 'analytics'])
+        ->name('analytics');
+
 });
 
 
 
 require __DIR__.'/auth.php';
+
+Route::get('/{slug}', [RedirectController::class, 'handle']); //must always be at the bottom
